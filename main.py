@@ -23,6 +23,6 @@ while True:
         break
     
     reviews = retriever.invoke(question)
-
+    print(reviews)
     result = chain.invoke({"reviews": reviews, "question": question})
     print(result)    

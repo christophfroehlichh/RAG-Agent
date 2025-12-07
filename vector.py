@@ -20,7 +20,7 @@ if add_documents:
 
         for i, row in df.iterrows():
             document = Document(
-                page_content=row["Title" + " " + row["Review"]],
+                page_content=row["Title"] + " " + row["Review"],
                 metadata={"rating": row["Rating"], "data": row["Date"]},
                 id=str(i)
             )
@@ -39,5 +39,5 @@ if add_documents:
 
 retriever = vector_store.as_retriever(
      search_kwargs={"k": 5}
-     
+
 )
