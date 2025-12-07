@@ -1,5 +1,6 @@
 from langchain_ollama.llms import OllamaLLM 
 from langchain_core.prompts import ChatPromptTemplate
+from vector import retriever
 
 model = OllamaLLM(model="llama3.2")
 
@@ -20,6 +21,8 @@ while True:
     question = input("Stell deine Frage (q to quit): ")
     if question == "q":
         break
+    
+    reviews = retriever.invoke(question)
 
-    result = chain.invoke({"reviews": [], "question": question})
+    result = chain.invoke({"reviews": reviews, "question": question})
     print(result)    
